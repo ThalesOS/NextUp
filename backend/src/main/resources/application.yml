@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: nextup-backend
+
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:nextup}
+    username: ${POSTGRES_USER:nextup}
+    password: ${POSTGRES_PASSWORD:nextup_dev_password}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+
+server:
+  port: ${BACKEND_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+nextup:
+  jwt:
+    secret: ${JWT_SECRET:change-me-to-a-strong-256-bit-secret-key-in-production}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
